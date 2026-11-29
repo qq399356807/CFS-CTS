@@ -1,15 +1,21 @@
 {
   "project": "CFS-CTS Core",
-  "version": "0.1.3-dev",
-  "validation_run": "https://github.com/qq399356807/CFS-CTS/actions/runs/45376452928",
-  "generated_utc": "2026-11-24T10:37:00Z",
-  "environment": "GitHub Actions matrix: Python 3.11–3.13 on Ubuntu, Windows, and macOS",
+  "version": "0.1.4",
+  "validation_run": "https://github.com/qq399356807/CFS-CTS/actions/runs/45756097725",
+  "validation_commit": "bce3c0603a02d69a10b5b58cd630b5b394489bdd",
+  "validation_completed_utc": "2026-11-26T04:35:06Z",
+  "environment": "GitHub Actions matrix: Python 3.11–3.13 on Ubuntu, Windows, and macOS (9 jobs; all successful).",
   "external_anchor_configured": false,
   "summary": {
-    "PASS": 26,
+    "PASS": 45,
     "FAIL": 0,
     "BLOCKED": 0,
     "INCONCLUSIVE": 0
+  },
+  "matrix_jobs": {
+    "total": 9,
+    "success": 9,
+    "failure": 0
   },
   "tests": [
     {
@@ -39,7 +45,7 @@
     },
     {
       "test_id": "CORE-06",
-      "name": "local ledger+anchor rebuild boundary",
+      "name": "local ledger+anchor rebuild",
       "status": "PASS"
     },
     {
@@ -89,7 +95,7 @@
     },
     {
       "test_id": "SEC-09",
-      "name": "exact duplicate batch retry is idempotent",
+      "name": "duplicate batch submit is idempotent",
       "status": "PASS"
     },
     {
@@ -99,7 +105,7 @@
     },
     {
       "test_id": "SEC-11",
-      "name": "single-event lock failure is fail-closed",
+      "name": "lock failure is fail-closed",
       "status": "PASS"
     },
     {
@@ -141,13 +147,110 @@
       "test_id": "SEC-19",
       "name": "valid historical anchor prefixes accepted",
       "status": "PASS"
+    },
+    {
+      "test_id": "SEC-20",
+      "name": "boolean sequence and incomplete event schema rejected",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-21",
+      "name": "empty anchor and malformed rows fail closed",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-22",
+      "name": "append refuses corrupt existing ledger history",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-23",
+      "name": "single append validates causal edge collections",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-24",
+      "name": "anchor rejects malformed checkpoint records",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-25",
+      "name": "batch append rejects duplicate related references",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-26",
+      "name": "anchor append rejects corrupt existing history",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-27",
+      "name": "integrity checker rejects malformed anchor version type",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-28",
+      "name": "integrity checker rejects tampered batch metadata",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-29",
+      "name": "anchor refuses corrupt ledger snapshots",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-30",
+      "name": "integrity checker bounds untrusted batch size",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-31",
+      "name": "anchor rejects negative ledger sequence in existing history",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-32",
+      "name": "anchor rejects unsupported ledger versions",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-33",
+      "name": "ledger and anchor reject duplicate JSON object keys",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-34",
+      "name": "single append returns canonical persisted payload",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-35",
+      "name": "anchor rejects unknown checkpoint fields",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-36",
+      "name": "symlinked ledger, anchor, and lock files rejected",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-37",
+      "name": "non-regular ledger, anchor, and lock files rejected",
+      "status": "PASS"
+    },
+    {
+      "test_id": "SEC-38",
+      "name": "short storage writes completed and fsync failures surfaced",
+      "status": "PASS"
     }
   ],
   "limitations": [
-    "CORE-06 confirms a same-privilege local rebuild of both ledger and simulated anchor is not detected.",
+    "CORE-06 confirms the same-privilege local ledger and simulated-anchor rebuild boundary; it is not an external security guarantee.",
     "No independently administered remote anchor is configured.",
-    "Batch retry idempotency is not a crash-atomic filesystem transaction; incomplete batches require forensic review and are not automatically repaired.",
-    "File-lock and fsync guarantees remain dependent on operating system, filesystem, and deployment environment.",
-    "SHA-256 is unkeyed and does not protect against an attacker able to rewrite the ledger."
+    "SHA-256 is unkeyed and does not protect against an attacker able to rewrite the ledger.",
+    "Batch append is retry-idempotent but not a crash-atomic filesystem transaction; incomplete batches require forensic review and are not automatically repaired.",
+    "File-lock and fsync guarantees depend on the operating system, filesystem, and deployment environment.",
+    "Parent-directory symlink traversal is not pinned; deployments must use trusted, access-controlled parent directories.",
+    "This prototype validation is not a production security certification or independent security audit."
   ]
 }
